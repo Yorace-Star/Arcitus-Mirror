@@ -1,9 +1,12 @@
 ﻿// Created by: Yorace Star
 // Date started: 26/11/2026
-// Last updated: 12/12/2026
+// Last updated: 15/12/2026
 // This is a terminal RPG called Arctius Mirror
 
 // Introducing the RPG
+
+using System.ComponentModel.Design;
+
 Console.WriteLine(">>>>> <<<<<");
 Console.WriteLine();
 Console.WriteLine("Arctius Mirror");
@@ -121,7 +124,7 @@ static void actionMenu(Player player)
                 Console.WriteLine("You begin exploring.");
                 Console.WriteLine();
                 exploration(player);
-                battleSystem();
+                //battleSystem();
                 break;
 
             case "2":
@@ -195,66 +198,193 @@ Player player = new Player
 
 actionMenu(player);
 
-//Exploration field
+// Exploration field
 
 static void exploration(Player player)
 {
-    string? exploreOption;
-    bool exploring = true;
-
-    while (exploring && player.Status)
+    // Contains each world's information
+    void chosenLocation(string exploreOption)
     {
-        Console.WriteLine("Select a location to continue.");
-        Console.WriteLine("1. The Grey World");
-        Console.WriteLine("2. Blank...");
-        Console.WriteLine("3. Blank...");
-
-        exploreOption = Console.ReadLine();
-        Console.WriteLine();
 
         switch (exploreOption)
         {
             case "1":
+                Console.WriteLine("-----------");
                 Console.WriteLine("Gray World");
                 Console.WriteLine();
                 Console.WriteLine("Gray skies. " +
                     "Gray dirt. Gray scenary. " +
                     "You see an awful amount of gray.");
+
+                Console.WriteLine();
+                Console.WriteLine("Hello again stranger.");
+                Console.WriteLine();
+                Console.WriteLine("Welcome home.");
                 break;
 
             case "2":
-                Console.WriteLine("You can't go there yet.");
+                Console.WriteLine("-----------");
+                Console.WriteLine("There's nothing here.");
                 break;
 
             case "3":
-                Console.WriteLine("You can't go there yet.");
+                Console.WriteLine("-----------");
+                Console.WriteLine("There's nothing here.");
+                break;
+        }
+    }
+
+    // Exploration menu
+    bool exploring = true;
+
+    // Initial and navigations switches
+    while (exploring)
+    {
+        Console.WriteLine("Select a location to continue.");
+        Console.WriteLine("1. The Grey World");
+        Console.WriteLine("2. Blank...");
+        Console.WriteLine("3. Blank...");
+        Console.WriteLine();
+        Console.WriteLine("Press enter to leave.");
+        Console.WriteLine();
+
+        string? exploreOption = Console.ReadLine();
+
+        // Initial world switch
+
+        switch (exploreOption)
+        {
+            case "1":
+                chosenLocation("1");
                 break;
 
-            default:
+            case "2":
+                chosenLocation("2");
+                break;
+
+            case "3":
+                chosenLocation("3");
+                break;
+
+            case "":
                 Console.WriteLine("Would you like to return to the action menu?");
                 Console.WriteLine("1. Yes");
                 Console.WriteLine("2. No ");
 
                 string? returnMenu;
 
-                returnMenu = Console.ReadLine();
-                Console.WriteLine();
+                do
+                {
+                    returnMenu = Console.ReadLine();
+                    Console.WriteLine();
 
-                if (returnMenu == "1")
-                {
-                    exploring = false;
+                    if (returnMenu == "1")
+                    {
+                        exploring = false;
+                    }
+                    else if (returnMenu == "2")
+                    {
+                        Console.WriteLine("Continuing exploration.");
+                        Console.WriteLine();
+                        exploreOption = ""; // This makes sure nothing returns from the navigation switch
+                    }
+                    else
+                    {
+                        Console.WriteLine("Make a decision.");
+                    }
                 }
-                else
+                while (returnMenu != "1" && returnMenu != "2");
+
+                if (!exploring)
                 {
-                    Console.WriteLine("Continuing exploration.");
+                    return;
                 }
+
+                break;
+
+            default:
+                Console.WriteLine("Make a decision.");
                 break;
         }
+
+        // Navigation switch (Skip navigation when returning to the exploration menu with returnMenu == "2")
+
+        while (exploreOption != "")
+        {
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine("-----------");
+            Console.WriteLine();
+            Console.WriteLine("Would you like to go somewhere else?");
+            Console.WriteLine();
+
+            Console.WriteLine("1. Grey World.");
+            Console.WriteLine("2. Blank...");
+            Console.WriteLine("3. Blank...");
+            Console.WriteLine();
+            Console.WriteLine("Press enter to return to the action menu.");
+
+            string? answerLocation;
+            answerLocation = Console.ReadLine();
+            Console.WriteLine();
+
+            switch (answerLocation)
+            {
+                case "1":
+                    chosenLocation("1");
+                    break;
+
+                case "2":
+                    chosenLocation("2");
+                    break;
+
+                case "3":
+                    chosenLocation("3");
+                    break;
+
+                case "":
+                    Console.WriteLine("Would you like to return to the action menu?");
+                    Console.WriteLine("1. Yes");
+                    Console.WriteLine("2. No ");
+                    string? exitMenu;
+                    do
+                    {
+                        exitMenu = Console.ReadLine();
+                        Console.WriteLine();
+
+                        if (exitMenu == "1")
+                        {
+                            exploring = false;
+                        }
+                        else if (exitMenu == "2")
+                        {
+                            Console.WriteLine("Continuing exploration.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Make a decision.");
+                        }
+                    }
+                    while (exitMenu != "1" && exitMenu != "2");
+
+                    if (!exploring)
+                    {
+                        return;
+                    }
+                    break;
+
+                default:
+                    Console.WriteLine("Make a decision.");
+                    break;
+            }
+        }
+
+
     }
 }
 
 /// Battle system (connect to the action menu)
-/// & (damage needs to keep track of the system
+/// & (damage needs to keep track of the system)
 
 static void battleSystem()
 {
