@@ -1,11 +1,9 @@
 ﻿// Created by: Yorace Star
 // Date started: 26/11/2026
-// Last updated: 15/12/2026
+// Last updated: 16/12/2026
 // This is a terminal RPG called Arctius Mirror
 
 // Introducing the RPG
-
-using System.ComponentModel.Design;
 
 Console.WriteLine(">>>>> <<<<<");
 Console.WriteLine();
