@@ -1,13 +1,9 @@
 ﻿// Created by: Yorace Star
 // Date started: 26/11/2026
-// Last updated: 15/12/2026
+// Last updated: 16/12/2026
 // This is a terminal RPG called Arctius Mirror
 
-string test = "hello";
-
 // Introducing the RPG
-
-using System.ComponentModel.Design;
 
 Console.WriteLine(">>>>> <<<<<");
 Console.WriteLine();
@@ -59,9 +55,19 @@ string? decision = Console.ReadLine();
 
 while (decision != "1" && decision != "2")
 {
-    Console.WriteLine();
-    Console.WriteLine("Choose a path.");
-    decision = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(decision))
+    {
+        Console.WriteLine();
+        Console.WriteLine("Please do something.");
+        decision = Console.ReadLine();
+    }
+
+    else
+    {
+        Console.WriteLine();
+        Console.WriteLine("Choose a path.");
+        decision = Console.ReadLine();
+    }
 }
 
 switch (decision)
@@ -93,22 +99,20 @@ if (playerHealth > 0 && gameStatus)
     Console.WriteLine("Walk");
 }
 
-// Action menu
-// menu must continuously play
+// Action menu 
 
-actionMenu(playerName, playerLevel, playerHealth, playerCrystal);
-static void actionMenu(string playerName, int playerLevel, int playerHealth, int playerCrystal)
+static void actionMenu(Player player)
 {
     string? playerChoice;
 
     do
     {
+        Console.WriteLine("-------------");
         Console.WriteLine("1. Explore");
         Console.WriteLine("2. Status");
         Console.WriteLine("3. Case");
         Console.WriteLine("4. Exit");
 
-        Console.WriteLine();
         playerChoice = Console.ReadLine();
         Console.WriteLine();
 
@@ -122,11 +126,12 @@ static void actionMenu(string playerName, int playerLevel, int playerHealth, int
                 break;
 
             case "2":
-                statusMenu(playerName, playerLevel, playerHealth, playerCrystal);
+                statusMenu(player);
                 break;
 
             case "3":
                 Console.WriteLine("Opening case...");
+                //Inventory comes here
                 break;
 
             case "4":
@@ -137,18 +142,36 @@ static void actionMenu(string playerName, int playerLevel, int playerHealth, int
 
                 string? finalChoice = Console.ReadLine();
 
+                while (finalChoice != "1" && finalChoice != "2")
+                {
+
+
+                    if (string.IsNullOrWhiteSpace(finalChoice))
+                    {
+                        Console.WriteLine("Please do something.");
+                        finalChoice = Console.ReadLine();
+                    }
+
+                    else
+                    {
+                        Console.WriteLine("Make a decision.");
+                        finalChoice = Console.ReadLine();
+                    }
+                }
+
                 switch (finalChoice)
                 {
                     case "1":
-                        Console.WriteLine("As you wish.");
-                        playerChoice = "0";
                         Console.WriteLine();
+                        Console.WriteLine("As you wish.");
+                        playerChoice = "";
                         break;
-                    // Only clicking 2 is allowed to end the game
+
                     case "2":
+                        player.Status = false;
                         Console.WriteLine();
                         Console.WriteLine("Begone.");
-                        return;
+                        break;
                 }
                 break;
 
@@ -209,7 +232,7 @@ static void exploration(Player player)
         }
     }
 
-    // Active exploration menu
+    // Exploration menu
     bool exploring = true;
 
     // Initial and navigations switches
@@ -223,7 +246,7 @@ static void exploration(Player player)
         Console.WriteLine("Press enter to leave.");
         Console.WriteLine();
 
-        string? exploreOption = Console.ReadLine();        
+        string? exploreOption = Console.ReadLine();
 
         // Initial world switch
 
@@ -279,7 +302,12 @@ static void exploration(Player player)
 
             default:
                 Console.WriteLine("Make a decision.");
-                continue;
+                break;
+        }
+
+            default:
+                Console.WriteLine("Choose a path.");
+                break;
         }
 
         // Navigation switch (Skip navigation when returning to the exploration menu with returnMenu == "2")
@@ -353,13 +381,21 @@ static void exploration(Player player)
                     break;
             }
         }
+
+                default:
+                    Console.WriteLine("Make a decision.");
+                    break;
+            }
+        }
+    }
+}
+
     }
 }
 
 /// Battle system (connect to the action menu)
 /// & (damage needs to keep track of the system)
 
-battleSystem();
 static void battleSystem()
 {
     for (int attack = 1; attack <= 5; attack++)
@@ -374,42 +410,41 @@ static void battleSystem()
 
 // Character's current status
 
-static void statusMenu(string playerName, int playerLevel, int playerHealth, int playerCrystal)
+static void statusMenu(Player player)
 {
-
-    if (playerHealth <= 0)
+    if (player.Health <= 0)
     {
-        Console.WriteLine($"Entity: {playerName}");
-        Console.WriteLine($"Level: {playerLevel}");
-        Console.WriteLine($"Health: {playerHealth}");
-        Console.WriteLine($"Crystal: {playerCrystal}");
+        Console.WriteLine($"Entity: {player.Name}");
+        Console.WriteLine($"Level: {player.Level}");
+        Console.WriteLine($"Health: {player.Health}");
+        Console.WriteLine($"Crystal: {player.Crystal}");
         Console.WriteLine();
         Console.WriteLine("An entity is no greater than the force of time.");
     }
-    else if (playerHealth <= 25)
+    else if (player.Health <= 25)
     {
-        Console.WriteLine($"Entity: {playerName}");
-        Console.WriteLine($"Level: {playerLevel}");
-        Console.WriteLine($"Health: {playerHealth}");
-        Console.WriteLine($"Crystal: {playerCrystal}");
+        Console.WriteLine($"Entity: {player.Name}");
+        Console.WriteLine($"Level: {player.Level}");
+        Console.WriteLine($"Health: {player.Health}");
+        Console.WriteLine($"Crystal: {player.Crystal}");
         Console.WriteLine();
         Console.WriteLine("Conquer your faith.");
     }
-    else if (playerHealth <= 75)
+    else if (player.Health <= 75)
     {
-        Console.WriteLine($"Entity: {playerName}");
-        Console.WriteLine($"Level: {playerLevel}");
-        Console.WriteLine($"Health: {playerHealth}");
-        Console.WriteLine($"Crystal: {playerCrystal}");
+        Console.WriteLine($"Entity: {player.Name}");
+        Console.WriteLine($"Level: {player.Level}");
+        Console.WriteLine($"Health: {player.Health}");
+        Console.WriteLine($"Crystal: {player.Crystal}");
         Console.WriteLine();
         Console.WriteLine("Steady movements from now on.");
     }
     else
     {
-        Console.WriteLine($"Entity: {playerName}");
-        Console.WriteLine($"Level: {playerLevel}");
-        Console.WriteLine($"Health: {playerHealth}");
-        Console.WriteLine($"Crystal: {playerCrystal}");
+        Console.WriteLine($"Entity: {player.Name}");
+        Console.WriteLine($"Level: {player.Level}");
+        Console.WriteLine($"Health: {player.Health}");
+        Console.WriteLine($"Crystal: {player.Crystal}");
         Console.WriteLine();
         Console.WriteLine("And yet you remain.");
     }
@@ -419,5 +454,17 @@ static void statusMenu(string playerName, int playerLevel, int playerHealth, int
 
 
 
-// Trickster
+// Trickster/TRIX
 
+
+
+// Class declaration for Player
+
+public class Player
+{
+    public string? Name;
+    public int Health;
+    public int Level;
+    public int Crystal;
+    public bool Status;
+}
