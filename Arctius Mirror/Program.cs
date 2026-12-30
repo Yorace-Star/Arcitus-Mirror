@@ -1,6 +1,6 @@
 ﻿// Created by: Yorace Star
 // Date started: 26/11/2026
-// Last updated: 17/12/2026
+// Last updated: 30/12/2026
 // This is a terminal RPG called Arctius Mirror
 
 // Introducing the RPG
@@ -15,8 +15,9 @@ Console.WriteLine();
 // Initial character creation
 Console.WriteLine("Will the entity name itself?");
 string? playerName = Console.ReadLine();
-int playerHealth = 100;
-int playerLevel = 1;
+int playerHealth = 1000;
+int playerMaxHealth = 1000;
+int playerLevel = 15;
 int playerCrystal = 0;
 bool gameStatus = false;
 
@@ -26,8 +27,8 @@ bool gameStatus = false;
 if (string.IsNullOrWhiteSpace(playerName))
 {
     playerName = "Nameless";
-    playerHealth = 25;
-    playerLevel = 4;
+    playerHealth = 750;
+    playerLevel = 20;
 }
 
 if (playerName == "Nameless")
@@ -105,24 +106,10 @@ Player player = new Player
 {
     Name = playerName,
     Health = playerHealth,
+    MaxHealth = playerMaxHealth,
     Level = playerLevel,
     Crystal = playerCrystal,
     Status = gameStatus
 };
 
 ActionMenu.Actions(player);
-
-/// Battle system (connect to the action menu)
-/// & (damage needs to keep track of the system)
-
-static void battleSystem()
-{
-    for (int attack = 1; attack <= 5; attack++)
-    {
-        int damage = 25;
-        int totalDamage = damage * attack;
-        Console.WriteLine();
-        Console.WriteLine($"Attack sequence: {attack} (damage: {damage})");
-        Console.WriteLine($"Total damage dealt: {totalDamage}.");
-    }
-}

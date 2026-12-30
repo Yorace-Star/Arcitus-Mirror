@@ -8,8 +8,8 @@ public class ActionMenu
         {
             Console.WriteLine("-------------");
             Console.WriteLine("1. Explore");
-            Console.WriteLine("2. Status");
-            Console.WriteLine("3. Case");
+            Console.WriteLine("2. Status (not completed)");
+            Console.WriteLine("3. Case (inventory not implemented)");
             Console.WriteLine("4. Exit");
 
             playerChoice = Console.ReadLine();
@@ -20,7 +20,8 @@ public class ActionMenu
                 case "1":
                     Console.WriteLine("You begin exploring.");
                     Console.WriteLine();
-                    Exploration.Explore(player);                //battleSystem();
+                    Exploration.Explore(player);                
+                    //battleSystem();
                     break;
 
                 case "2":

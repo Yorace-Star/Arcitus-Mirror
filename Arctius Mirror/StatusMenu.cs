@@ -13,7 +13,7 @@ public class StatusMenu
             Console.WriteLine();
             Console.WriteLine("An entity is no greater than the force of time.");
         }
-        else if (player.Health <= 25)
+        else if (player.Health <= 500)
         {
             Console.WriteLine($"Entity: {player.Name}");
             Console.WriteLine($"Level: {player.Level}");
@@ -22,7 +22,7 @@ public class StatusMenu
             Console.WriteLine();
             Console.WriteLine("Conquer your faith.");
         }
-        else if (player.Health <= 75)
+        else if (player.Health <= 750)
         {
             Console.WriteLine($"Entity: {player.Name}");
             Console.WriteLine($"Level: {player.Level}");
